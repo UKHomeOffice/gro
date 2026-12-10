@@ -38,7 +38,7 @@ trivy-client-image: &trivy-client-image
   pull: if-not-exists
   image: 340268328991.dkr.ecr.eu-west-2.amazonaws.com/acp/trivy/client:latest
 
-node_image_name: &node_image_name quay.io/ukhomeofficedigital/hof-nodejs:24.22.3_1-alpine@sha256:8533bcedc2dc86aceadaa8bab422931e8a33a81504c67247392eeffec6603cd5
+node_image_name: &node_image_name quay.io/ukhomeofficedigital/hof-nodejs:24.23.0_2-alpine@sha256:5f64eae9c77a3b2ec4ba92efc7706de9ef0da090bdccb138b347a3a0c78641f4
 
 node_image: &node_image
   pull: if-not-exists
@@ -843,8 +843,10 @@ steps:
           test_status="Passed"
         fi
         attachment_color="danger"
+        gif_url="https://slack-imgs.com/?c=1&o1=ro&url=https%3A%2F%2Fmedia.giphy.com%2Fmedia%2FgXF3P4m5CMPTy%2Fgiphy.gif"
         if [ "$test_status" = "Passed" ]; then
           attachment_color="good"
+          gif_url="https://slack-imgs.com/?c=1&o1=ro&url=https%3A%2F%2Fmedia.giphy.com%2Fmedia%2FxT5LMMETA7GN69gE7u%2Fgiphy.gif"
         fi
 
         report_url="${DRONE_BUILD_LINK:-}"
@@ -881,6 +883,7 @@ steps:
           --arg preview "$preview" \
           --arg report "$full_report" \
           --arg color "$attachment_color" \
+          --arg gif_url "$gif_url" \
           '{
             text: $preview,
             mrkdwn: false,
@@ -888,6 +891,7 @@ steps:
               color: $color,
               fallback: $preview,
               text: $report,
+              image_url: $gif_url,
               mrkdwn_in: ["text"]
             }]
           }')
