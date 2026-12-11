@@ -2,12 +2,8 @@
 
 Feature: GRO - General Register Office - Page Validations
 
-  Background:
-    Given Test data has been created for "GRO" scenarios
-
   Scenario: GRO - Field page validation error message
-    Given I selected the data for scenario "3" - "S3 - PDF Order (Poor quality order - Death Cert)"
-    And I visit the General Register Office page
+    Given I visit the General Register Office page
     When I select continue
     Then I see "There is a problem" error header message displayed for GRO
     And I see "Tell us which type of order you are contacting us about" error message displayed for GRO
@@ -80,8 +76,7 @@ Feature: GRO - General Register Office - Page Validations
 
 
   Scenario: GRO - Field page validation error message - Service Compliant/Feedback path
-    Given I selected the data for scenario "9" - "S9 - Digital Image Order (Service compliant - Civil partnership Cert)"
-    And I visit the General Register Office page
+    Given I visit the General Register Office page
     When I select continue
     Then I see "There is a problem" error header message displayed for GRO
     And I see "Tell us which type of order you are contacting us about" error message displayed for GRO

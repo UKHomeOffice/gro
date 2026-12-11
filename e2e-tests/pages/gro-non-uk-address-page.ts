@@ -1,8 +1,30 @@
 import { basePage } from './base-page';
+import { Locator, Page } from '@playwright/test';
 
 export class groNonUkAddressPage extends basePage {
+  readonly address: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.address = page.locator('#nonUkAddress');
+  }
+
+  async expectedPageTitle(country: string): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? `Error: Enter your address in ${country} – Enquire about your certificate order – GOV.UK`
+      : `Enter your address in ${country} – Enquire about your certificate order – GOV.UK`;
+  }
+
+  async enterYourAddressIn(fullAddress: string) {
+    await this.address.fill(fullAddress);
+  }
+
   async complete(fullAddress: string) {
-    await this.fillTextAreaByLabel('Your current address', fullAddress);
+    // await this.assertPageTitle(await this.expectedPageTitle('non-UK'));
+    
+    await this.enterYourAddressIn(fullAddress);
     await this.clickContinueButton();
   }
 }

@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
 import { test } from '../fixture/fixtures';
 import { ConstantsLib } from '../utility-helper/constants-lib';
-import { getGroScenarioData, GroScenarioData } from '../utility-helper/gro-scenario-data';
+import { getGroScenarioData, getGroScenarioDataByDescription, GroScenarioData } from '../utility-helper/gro-scenario-data';
 
 export const { Given, When, Then } = createBdd(test);
 
@@ -28,7 +28,8 @@ Then('I see header link service name {string}', async ({ pages }, headerLink: st
   await expect(pages.basePage.headerLink).toHaveText(headerLink);
 });
 
-When('I fill out my answers to the GRO questionnaire', async ({ pages }) => {
+When('I fill out my answers to the GRO questionnaire for {string}', async ({ pages }, description: string) => {
+  scenarioData = getGroScenarioDataByDescription(description);
   await pages.groOrderTypePage.complete(scenarioData.orderType);
   await pages.groContactReasonPage.complete(scenarioData.reason);
 
@@ -40,11 +41,7 @@ When('I fill out my answers to the GRO questionnaire', async ({ pages }) => {
       scenarioData.reason === 'Service complaint' ? scenarioData.complaintDetails : scenarioData.enquiryDetails,
     );
     const detailsText = scenarioData.reason === 'Service complaint' ? c.COMPLAINT_DETAILS : c.ENQUIRY_DETAILS;
-    await pages.groDetailsPage.complete(
-      detailsText,
-      detailsConfig.existing,
-      detailsConfig.previous,
-    );
+    await pages.groDetailsPage.complete(detailsText, detailsConfig.existing, detailsConfig.previous);
 
     if (detailsConfig.existing === 'No') {
       await completeContactAndAddressDetails(pages, scenarioData);

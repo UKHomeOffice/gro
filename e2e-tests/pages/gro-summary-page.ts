@@ -7,10 +7,22 @@ const c = new ConstantsLib();
 
 export class groSummaryPage extends basePage {
   readonly confirmSubmissionButton: Locator;
+  readonly orderTypeChangeLink: Locator;
+  readonly serviceTypeChangeLink: Locator;
 
   constructor(page: ConstructorParameters<typeof basePage>[0]) {
     super(page);
     this.confirmSubmissionButton = page.locator("input[value='Confirm submission']");
+    this.orderTypeChangeLink = page.locator('#order-type-change-');
+    this.serviceTypeChangeLink = page.locator('#which-radio-change-');
+  }
+
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Is the information you have given us correct? – Enquire about your certificate order – GOV.UK"
+      : "Is the information you have given us correct? – Enquire about your certificate order – GOV.UK";
   }
 
   private summaryValue(label: string): Locator {
@@ -70,13 +82,13 @@ export class groSummaryPage extends basePage {
   }
 
   async changeOrderType(orderType: string) {
-    await this.page.locator('#order-type-change-').click();
+    await this.orderTypeChangeLink.click();
     await this.selectRadio(orderType);
     await this.clickContinueButton();
   }
 
   async changeServiceType(serviceType: string) {
-    await this.page.locator('#which-radio-change-').click();
+    await this.serviceTypeChangeLink.click();
     await this.selectRadio(serviceType);
     await this.clickContinueButton();
   }

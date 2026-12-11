@@ -18,8 +18,7 @@ export class basePage {
     }
 
     async assertPageTitle(title: string) {
-        const escapedTitle = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        await expect(this.page).toHaveTitle(new RegExp(`^${escapedTitle}(?: – GOV\\.UK)?$`));
+        await expect(this.page).toHaveTitle(title);
     }
 
     async clickContinueButton() {

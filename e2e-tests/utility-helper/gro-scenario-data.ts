@@ -15,6 +15,47 @@ export type GroScenarioData = {
   enquiryDetails: string;
 };
 
+export function getGroScenarioDataByDescription(description: string): GroScenarioData {
+  switch (description) {
+    case 'S1 - Certificate Order (Order not received - Birth Cert)':
+      return getGroScenarioData('1');
+    case 'S2 - Digital Image Order (Wrong order received - Marriage Cert)':
+      return getGroScenarioData('2');
+    case 'S3 - PDF Order (Poor quality order - Death Cert)  Incorrect Email, UK':
+      return getGroScenarioData('3');
+    case 'S4 - General enquiry (Refund query - Adoption Cert)':
+      return getGroScenarioData('4');
+    case 's5 - Certificate Order (Wrong order received - Birth Cert)':
+      return getGroScenarioData('5');
+    case 'S6 - Digital Image Order (Service compliant - Death Cert)  UK':
+      return getGroScenarioData('6');
+    case 'S7 - PDF Order (Order not received  - Civil partnership Cert) Incorrect Email, UK':
+      return getGroScenarioData('7');
+    case 'S8 - General Enquiry (Service compliant - Adoption Cert) UK':
+      return getGroScenarioData('8');
+    case 'S9 - Digital Image Order (Service compliant - Death Cert)':
+      return getGroScenarioData('9');
+    case 'S10 - General Enquiry (Poor quality - Adoption Cert)':
+      return getGroScenarioData('10');
+    case 'S11 - Certificate Order (Other issues and feedback - Marriage Cert) Incorrect Email, UK':
+      return getGroScenarioData('11');
+    case 'S12 - PDF Order (Other issues and feedback - Civil partnership Cert)':
+      return getGroScenarioData('12');
+    case 'S13 - Certificate Order (Poor Quality order - Birth Cert)':
+      return getGroScenarioData('13');
+    case 'S14 - Digital Image Order (Wrong order received - Marriage Cert)':
+      return getGroScenarioData('14');
+    case 'S15 - PDF Order (Service compliant - Civil partnership Cert)':
+      return getGroScenarioData('15');
+    case 'S16 - General Enquiry (Poor quality order - Adoption Cert)':
+      return getGroScenarioData('16');
+    case 'S17 - Certificate Order (Service compliant - Marriage Cert)':
+      return getGroScenarioData('17');
+    default:
+      throw new Error(`Invalid GRO scenario description: ${description}`);
+  }
+}
+
 export function getGroScenarioData(scenarioId: string): GroScenarioData {
   switch (scenarioId) {
     case '1':
