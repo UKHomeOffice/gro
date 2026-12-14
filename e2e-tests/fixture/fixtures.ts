@@ -20,7 +20,7 @@ import { groNonUkAddressPage } from '../pages/gro-non-uk-address-page';
 import { groSummaryPage } from '../pages/gro-summary-page';
 import { groReportSubmittedPage } from '../pages/gro-report-submitted-page';
 
-type Pages = {
+export type Pages = {
   basePage: basePage;
   groMakeAReportPage: groMakeAReportPage;
   groOrderTypePage: groOrderTypePage;

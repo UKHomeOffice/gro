@@ -32,7 +32,7 @@ export class groAdditionalPage extends basePage {
   }
 
   async complete(additionalNames: string | null, additionalText: string, previousContact: 'Yes' | 'No') {
-    //  await this.assertPageTitle(await this.expectedPageTitle());
+    await this.assertPageTitle(await this.expectedPageTitle());
 
     if (additionalNames) {
       await this.enterNamePlusMiddleNameOnCert(additionalNames);

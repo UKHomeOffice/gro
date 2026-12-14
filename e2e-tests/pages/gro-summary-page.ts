@@ -1,9 +1,16 @@
 import { expect, Locator } from '@playwright/test';
 import { basePage } from './base-page';
-import { GroScenarioData } from '../utility-helper/gro-scenario-data';
-import { ConstantsLib } from '../utility-helper/constants-lib';
+import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
-const c = new ConstantsLib();
+export type GroSummaryData = {
+  orderType: string;
+  reason: string;
+  certificateType?: string;
+  howPlaced?: string;
+  serviceType?: string;
+  orderDate?: string;
+  country: string;
+};
 
 export class groSummaryPage extends basePage {
   readonly confirmSubmissionButton: Locator;
@@ -29,7 +36,7 @@ export class groSummaryPage extends basePage {
     return this.page.locator(`//dt[normalize-space()='${label}']/following-sibling::dd[1]`);
   }
 
-  async assertSummaryPage(data: GroScenarioData) {
+  async assertSummaryPage(data: GroSummaryData) {
     await expect(this.page.getByRole('heading', { name: 'Your enquiry details' })).toBeVisible();
     await expect(this.page.getByRole('heading', { name: 'Your personal and contact details' })).toBeVisible();
 
@@ -38,6 +45,9 @@ export class groSummaryPage extends basePage {
 
     const hasCertificateRow = (await this.page.locator("//dt[normalize-space()='Type of certificate']").count()) > 0;
     if (hasCertificateRow) {
+      if (data.certificateType === undefined) {
+        throw new Error('Certificate type was not entered during the journey');
+      }
       await expect(this.summaryValue('Type of certificate')).toHaveText(data.certificateType);
     }
 
@@ -49,6 +59,9 @@ export class groSummaryPage extends basePage {
       (await this.page.getByRole('heading', { name: 'Your order details' }).count()) > 0;
 
     if (hasOrderDetailsSection) {
+      if (data.howPlaced === undefined || data.serviceType === undefined || data.orderDate === undefined) {
+        throw new Error('Order details were not entered during the journey');
+      }
       await expect(this.summaryValue('How was the order placed?')).toHaveText(data.howPlaced);
       if (data.howPlaced === 'Online') {
         await expect(this.summaryValue('Reference Number')).toHaveText(c.ONLINE_ORDER_NO);

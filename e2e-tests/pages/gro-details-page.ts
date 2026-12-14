@@ -33,8 +33,8 @@ export class groDetailsPage extends basePage {
     await this.previousContactOptions.and(this.page.locator(`[value='${response.toLowerCase()}']`)).check();
   }
 
-  async complete(detailsText: string, existing: 'Yes' | 'No', previous: 'Yes' | 'No') {
-    // await this.assertPageTitle(await this.expectedPageTitle('enquiry'));
+  async complete(kind: 'complaint' | 'enquiry', detailsText: string, existing: 'Yes' | 'No', previous: 'Yes' | 'No') {
+    await this.assertPageTitle(await this.expectedPageTitle(kind));
 
     await this.detailsText.fill(detailsText);
     await this.existingOrder(existing);
@@ -42,8 +42,8 @@ export class groDetailsPage extends basePage {
     await this.clickContinueButton();
   }
 
-  async completeValidationComplaintPath(detailsText: string) {
-    // await this.assertPageTitle(await this.expectedPageTitle('complaint'));
+  async completeValidationComplaintPath(kind: 'complaint' | 'enquiry', detailsText: string) {
+    await this.assertPageTitle(await this.expectedPageTitle(kind));
 
     await this.enterComplaintDetails(detailsText);
     await this.existingOrder('Yes');

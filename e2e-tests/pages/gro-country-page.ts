@@ -15,8 +15,8 @@ export class groCountryPage extends basePage {
   }
 
   async complete(country: string) {
-   //  await this.assertPageTitle(await this.expectedPageTitle());
-    
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.enterYourCountry(country);
   }
 }

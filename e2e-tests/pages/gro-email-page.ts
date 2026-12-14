@@ -22,7 +22,7 @@ export class groEmailPage extends basePage {
   }
 
   async complete(email: string) {
-   //  await this.assertPageTitle(await this.expectedPageTitle());
+    await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.enterYourEmail(email);
     await this.clickContinueButton();

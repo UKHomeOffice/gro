@@ -1,5 +1,13 @@
 import { expect, Locator, Page } from '@playwright/test';
 
+export type UkAddress = {
+    building: string;
+    street: string;
+    townOrCity: string;
+    county: string;
+    postcode: string;
+};
+
 export class basePage {
     readonly page: Page;
     readonly headerText: Locator;

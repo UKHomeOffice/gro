@@ -14,7 +14,7 @@ export class groServicePage extends basePage {
   }
 
   async complete(serviceType: string) {
-   //  await this.assertPageTitle(await this.expectedPageTitle());
+    await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.selectServiceYouPaidFor(serviceType);
     await this.clickContinueButton();

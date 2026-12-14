@@ -28,7 +28,7 @@ export class groPeoplePage extends basePage {
   }
 
   async complete(partyOneName: string, partyTwoName: string) {
-   //  await this.assertPageTitle(await this.expectedPageTitle());
+    await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.enterPartyOneName(partyOneName);
     await this.enterPartyTwoName(partyTwoName);

@@ -14,8 +14,8 @@ export class groContactReasonPage extends basePage {
   }
 
   async complete(reason: string) {
-   //  await this.assertPageTitle(await this.expectedPageTitle());
-    
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.selectReasonForContact(reason);
     await this.clickContinueButton();
   }

@@ -22,13 +22,13 @@ export class groPersonPage extends basePage {
   }
 
   async complete(personLabel: string, personName: string) {
+    await this.assertPageTitle(await this.expectedPageTitle(personLabel));
+
     await this.fillInputByLabel(personLabel, personName);
     await this.clickContinueButton();
   }
 
   async completeUsingVisibleLabel(personName: string) {
-    // await this.assertPageTitle(await this.expectedPageTitle(''));
-
     const supportedLabels = [
       'Tell us the full names of the person in the certificate you requested',
       'Whose name, including all middle names, is on the certificate you received?',
@@ -37,6 +37,7 @@ export class groPersonPage extends basePage {
 
     for (const label of supportedLabels) {
       const control = this.page.getByLabel(label, { exact: true });
+
       if (await control.count()) {
         await control.fill(personName);
         await this.clickContinueButton();

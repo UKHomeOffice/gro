@@ -14,7 +14,7 @@ export class groOrderDatePage extends basePage {
   }
 
   async complete(orderDate: string) {
-   //  await this.assertPageTitle(await this.expectedPageTitle());
+    await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.enterOrderDate(orderDate);
     await this.clickContinueButton();

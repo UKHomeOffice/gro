@@ -22,8 +22,8 @@ export class groContactNamePage extends basePage {
   }
 
   async complete(fullName: string) {
-   //  await this.assertPageTitle(await this.expectedPageTitle());
-    
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.enterYourFullName(fullName);
     await this.clickContinueButton();
   }

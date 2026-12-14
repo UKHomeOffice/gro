@@ -23,7 +23,7 @@ export class groMakeAReportPage extends basePage {
     async navigateToUrl() {
         await this.page.goto('/about');
 
-       //  await this.assertPageTitle(await this.expectedPageTitle());
+        await this.assertPageTitle(await this.expectedPageTitle());
 
         if (await this.acceptCookieButton.isVisible()) {
             await this.acceptCookieButton.click();

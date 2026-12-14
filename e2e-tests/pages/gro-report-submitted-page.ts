@@ -19,9 +19,9 @@ export class groReportSubmittedPage extends basePage {
       ? "Error: Thank you for contacting the General Register Office. – Enquire about your certificate order – GOV.UK"
       : "Thank you for contacting the General Register Office. – Enquire about your certificate order – GOV.UK";
   }
-  
+
   async assertSubmitted() {
     await expect(this.confirmationText).toBeVisible();
-   //  await this.assertPageTitle(await this.expectedPageTitle());
+    await this.assertPageTitle(await this.expectedPageTitle());
   }
 }

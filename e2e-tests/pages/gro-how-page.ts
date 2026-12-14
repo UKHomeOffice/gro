@@ -6,9 +6,9 @@ export class groHowPage extends basePage {
   readonly telephoneText: Locator;
 
   constructor(page: Page) {
-          super(page);
-          this.onlineText = page.locator('#online-toggle-text');
-          this.telephoneText = page.locator('#telephone-toggle-text');
+    super(page);
+    this.onlineText = page.locator('#online-toggle-text');
+    this.telephoneText = page.locator('#telephone-toggle-text');
   }
 
   async expectedPageTitle(): Promise<string> {
@@ -34,8 +34,8 @@ export class groHowPage extends basePage {
   }
 
   async complete(howPlaced: 'Online' | 'Telephone' | 'Post', onlineOrderNo: string, telephoneOrderNo: string) {
-   //  await this.assertPageTitle(await this.expectedPageTitle());
-    
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     if (howPlaced === 'Online') {
       await this.selectOnlineOrder(onlineOrderNo);
     } else if (howPlaced === 'Telephone') {

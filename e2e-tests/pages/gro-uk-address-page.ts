@@ -1,12 +1,4 @@
-import { basePage } from './base-page';
-
-type UkAddress = {
-  building: string;
-  street: string;
-  townOrCity: string;
-  county: string;
-  postcode: string;
-};
+import { basePage, type UkAddress } from './base-page';
 
 export class groUkAddressPage extends basePage {
   async expectedPageTitle(): Promise<string> {
@@ -26,8 +18,8 @@ export class groUkAddressPage extends basePage {
   }
 
   async complete(address: UkAddress) {
-   //  await this.assertPageTitle(await this.expectedPageTitle());
-  
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.enterYourAddress(address);
     await this.clickContinueButton();
   }

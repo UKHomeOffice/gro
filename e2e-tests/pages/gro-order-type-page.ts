@@ -14,7 +14,7 @@ export class groOrderTypePage extends basePage {
   }
 
   async complete(orderType: string) {
-   //  await this.assertPageTitle(await this.expectedPageTitle());
+    await this.assertPageTitle(await this.expectedPageTitle());
 
     await this.selectOrderType(orderType);
     await this.clickContinueButton();

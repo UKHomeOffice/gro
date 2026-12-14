@@ -22,8 +22,8 @@ export class groCheckEmailPage extends basePage {
   }
 
   async complete(isCorrect: 'Yes' | 'No') {
-   //  await this.assertPageTitle(await this.expectedPageTitle());
-    
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.confirmEmailIsCorrect(isCorrect);
     await this.clickContinueButton();
   }

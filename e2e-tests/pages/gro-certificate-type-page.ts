@@ -14,8 +14,8 @@ export class groCertificateTypePage extends basePage {
   }
 
   async complete(certificateType: string) {
-   //  await this.assertPageTitle(await this.expectedPageTitle());
-    
+    await this.assertPageTitle(await this.expectedPageTitle());
+
     await this.selectTypeOfCertOrdered(certificateType);
     await this.clickContinueButton();
   }

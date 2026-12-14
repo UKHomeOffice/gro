@@ -21,8 +21,8 @@ export class groNonUkAddressPage extends basePage {
     await this.address.fill(fullAddress);
   }
 
-  async complete(fullAddress: string) {
-    // await this.assertPageTitle(await this.expectedPageTitle('non-UK'));
+  async complete(country: string, fullAddress: string) {
+    await this.assertPageTitle(await this.expectedPageTitle(country));
     
     await this.enterYourAddressIn(fullAddress);
     await this.clickContinueButton();
