@@ -1,6 +1,6 @@
 import { basePage, type UkAddress } from './base-page';
 
-export class groUkAddressPage extends basePage {
+export class groUkAddressDetailsPage extends basePage {
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 
@@ -10,8 +10,8 @@ export class groUkAddressPage extends basePage {
   }
 
   async enterYourAddress(address: UkAddress) {
-    await this.fillInputByLabel('Building and street', address.building);
-    await this.fillInputByLabel('Address line 2', address.street);
+    await this.fillInputByLabel('Building and street', address.addressLineOne);
+    await this.fillInputByLabel('Address line 2', address.addressLineTwo);
     await this.fillInputByLabel('Town or city', address.townOrCity);
     await this.fillInputByLabel('County', address.county);
     await this.fillInputByLabel('Postcode', address.postcode);

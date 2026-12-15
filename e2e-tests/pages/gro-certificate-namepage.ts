@@ -1,7 +1,13 @@
 import { basePage } from './base-page';
 import { Locator, Page } from '@playwright/test';
 
-export class groPersonPage extends basePage {
+const personLabels: Record<string, string> = {
+  'Poor quality order': 'Whose name, including all middle names, is on the certificate you received?',
+  'Wrong order received': 'Tell us the full names of the person in the certificate you requested',
+};
+const defaultPersonLabel = 'Whose name, including any middle names, is on the certificate you ordered?';
+
+export class groCertificateNamePage extends basePage {
   readonly personName: Locator;
 
   constructor(page: Page) {
@@ -9,16 +15,15 @@ export class groPersonPage extends basePage {
     this.personName = page.locator('#person-text');
   }
 
-  async expectedPageTitle(personLabel: string): Promise<string> {
-    const title = await this.page.title();
-
-    return title.startsWith('Error')
-      ? `Error: ${personLabel} – Enquire about your certificate order – GOV.UK`
-      : `${personLabel} – Enquire about your certificate order – GOV.UK`;
+  getTitleLabel(reason: string): string {
+    return personLabels[reason] ?? defaultPersonLabel;
   }
 
-  async enterPersonName(name: string) {
-    await this.personName.fill(name);
+  async expectedPageTitle(personLabel: string): Promise<string> {
+    const title = await this.page.title();
+    const errorPrefix = title.startsWith('Error') ? 'Error: ' : '';
+
+    return `${errorPrefix}${personLabel} – Enquire about your certificate order – GOV.UK`;
   }
 
   async complete(personLabel: string, personName: string) {

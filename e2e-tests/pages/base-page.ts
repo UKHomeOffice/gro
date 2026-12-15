@@ -1,8 +1,9 @@
 import { expect, Locator, Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 export type UkAddress = {
-    building: string;
-    street: string;
+    addressLineOne: string;
+    addressLineTwo: string;
     townOrCity: string;
     county: string;
     postcode: string;
@@ -29,6 +30,26 @@ export class basePage {
         await expect(this.page).toHaveTitle(title);
     }
 
+    async assertAccessibility() {
+        const results = await this.scanForAccessibilityIssues();
+        // Record violations without stopping the test; it still fails in the final report.That what the expect.soft does.
+        // Format violation details as JSON with two-space indentation for readability.
+        expect.soft(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+    }
+    
+    async scanForAccessibilityIssues() {
+        await this.page.waitForLoadState('load');
+        await expect(this.headerText).toBeVisible();
+
+        return new AxeBuilder({ page: this.page })
+            // Runs axe in legacy mode: analyses/scans the current page context, without opening a new page
+            .setLegacyMode()
+            .withTags([
+                'wcag2a',
+                'wcag2aa',
+            ])
+            .analyze();
+    }
     async clickContinueButton() {
         await this.continueButton.click();
     }

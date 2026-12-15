@@ -1,7 +1,7 @@
 import { basePage } from './base-page';
 import { Locator, Page } from '@playwright/test';
 
-export class groAdditionalPage extends basePage {
+export class groAdditionalInformationPage extends basePage {
   readonly additionalNames: Locator;
   readonly additionalText: Locator;
 

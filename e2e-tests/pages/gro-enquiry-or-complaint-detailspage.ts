@@ -1,7 +1,7 @@
 import { basePage } from './base-page';
 import { Locator, Page } from '@playwright/test';
 
-export class groDetailsPage extends basePage {
+export class groEnquiryOrComplaintDetailsPage extends basePage {
   readonly detailsText: Locator;
   readonly existingOrderOptions: Locator;
   readonly previousContactOptions: Locator;

@@ -1,71 +1,71 @@
 import { test as base } from 'playwright-bdd';
 import { basePage } from '../pages/base-page';
-import { groMakeAReportPage } from '../pages/gro-make-a-report-page';
-import { groOrderTypePage } from '../pages/gro-order-type-page';
-import { groContactReasonPage } from '../pages/gro-contact-reason-page';
-import { groDetailsPage } from '../pages/gro-details-page';
-import { groCertificateTypePage } from '../pages/gro-certificate-type-page';
-import { groPersonPage } from '../pages/gro-person-page';
-import { groPeoplePage } from '../pages/gro-people-page';
-import { groAdditionalPage } from '../pages/gro-additional-page';
-import { groHowPage } from '../pages/gro-how-page';
-import { groServicePage } from '../pages/gro-service-page';
-import { groOrderDatePage } from '../pages/gro-order-date-page';
-import { groContactNamePage } from '../pages/gro-contact-name-page';
-import { groEmailPage } from '../pages/gro-email-page';
-import { groCheckEmailPage } from '../pages/gro-check-email-page';
-import { groCountryPage } from '../pages/gro-country-page';
-import { groUkAddressPage } from '../pages/gro-uk-address-page';
-import { groNonUkAddressPage } from '../pages/gro-non-uk-address-page';
-import { groSummaryPage } from '../pages/gro-summary-page';
-import { groReportSubmittedPage } from '../pages/gro-report-submitted-page';
+import { groOrderEnquiryStartPage } from '../pages/gro-order-enquiry-startpage';
+import { groOrderTypeSelectionPage } from '../pages/gro-order-type-selectionpage';
+import { groContactReasonSelectionPage } from '../pages/gro-contact-reason-selectionpage';
+import { groEnquiryOrComplaintDetailsPage } from '../pages/gro-enquiry-or-complaint-detailspage';
+import { groCertificateTypeSelectionPage } from '../pages/gro-certificate-type-selectionpage';
+import { groCertificateNamePage } from '../pages/gro-certificate-namepage';
+import { groCertificatePartyNamesPage } from '../pages/gro-certificate-party-namespage';
+import { groAdditionalInformationPage } from '../pages/gro-additional-informationpage';
+import { groOrderPlacementMethodPage } from '../pages/gro-order-placement-methodpage';
+import { groPaidServicePage } from '../pages/gro-paid-servicepage';
+import { groOrderPlacementDatePage } from '../pages/gro-order-placement-datepage';
+import { groContactFullNamePage } from '../pages/gro-contact-full-namepage';
+import { groEmailAddressPage } from '../pages/gro-email-addresspage';
+import { groEmailAddressConfirmationPage } from '../pages/gro-email-address-confirmationpage';
+import { groAddressCountryPage } from '../pages/gro-address-countrypage';
+import { groUkAddressDetailsPage } from '../pages/gro-uk-address-detailspage';
+import { groInternationalAddressDetailsPage } from '../pages/gro-international-address-detailspage';
+import { groCheckYourAnswersPage } from '../pages/gro-check-your-answerspage';
+import { groEnquirySubmissionConfirmationPage } from '../pages/gro-enquiry-submission-confirmationpage';
 
 export type Pages = {
   basePage: basePage;
-  groMakeAReportPage: groMakeAReportPage;
-  groOrderTypePage: groOrderTypePage;
-  groContactReasonPage: groContactReasonPage;
-  groDetailsPage: groDetailsPage;
-  groCertificateTypePage: groCertificateTypePage;
-  groPersonPage: groPersonPage;
-  groPeoplePage: groPeoplePage;
-  groAdditionalPage: groAdditionalPage;
-  groHowPage: groHowPage;
-  groServicePage: groServicePage;
-  groOrderDatePage: groOrderDatePage;
-  groContactNamePage: groContactNamePage;
-  groEmailPage: groEmailPage;
-  groCheckEmailPage: groCheckEmailPage;
-  groCountryPage: groCountryPage;
-  groUkAddressPage: groUkAddressPage;
-  groNonUkAddressPage: groNonUkAddressPage;
-  groSummaryPage: groSummaryPage;
-  groReportSubmittedPage: groReportSubmittedPage;
+  groOrderEnquiryStartPage: groOrderEnquiryStartPage;
+  groOrderTypeSelectionPage: groOrderTypeSelectionPage;
+  groContactReasonSelectionPage: groContactReasonSelectionPage;
+  groEnquiryOrComplaintDetailsPage: groEnquiryOrComplaintDetailsPage;
+  groCertificateTypeSelectionPage: groCertificateTypeSelectionPage;
+  groCertificateNamePage: groCertificateNamePage;
+  groCertificatePartyNamesPage: groCertificatePartyNamesPage;
+  groAdditionalInformationPage: groAdditionalInformationPage;
+  groOrderPlacementMethodPage: groOrderPlacementMethodPage;
+  groPaidServicePage: groPaidServicePage;
+  groOrderPlacementDatePage: groOrderPlacementDatePage;
+  groContactFullNamePage: groContactFullNamePage;
+  groEmailAddressPage: groEmailAddressPage;
+  groEmailAddressConfirmationPage: groEmailAddressConfirmationPage;
+  groAddressCountryPage: groAddressCountryPage;
+  groUkAddressDetailsPage: groUkAddressDetailsPage;
+  groInternationalAddressDetailsPage: groInternationalAddressDetailsPage;
+  groCheckYourAnswersPage: groCheckYourAnswersPage;
+  groEnquirySubmissionConfirmationPage: groEnquirySubmissionConfirmationPage;
 };
 
 export const test = base.extend<{ pages: Pages }>({
   pages: async ({ page }, use) => {
     await use({
       basePage: new basePage(page),
-      groMakeAReportPage: new groMakeAReportPage(page),
-      groOrderTypePage: new groOrderTypePage(page),
-      groContactReasonPage: new groContactReasonPage(page),
-      groDetailsPage: new groDetailsPage(page),
-      groCertificateTypePage: new groCertificateTypePage(page),
-      groPersonPage: new groPersonPage(page),
-      groPeoplePage: new groPeoplePage(page),
-      groAdditionalPage: new groAdditionalPage(page),
-      groHowPage: new groHowPage(page),
-      groServicePage: new groServicePage(page),
-      groOrderDatePage: new groOrderDatePage(page),
-      groContactNamePage: new groContactNamePage(page),
-      groEmailPage: new groEmailPage(page),
-      groCheckEmailPage: new groCheckEmailPage(page),
-      groCountryPage: new groCountryPage(page),
-      groUkAddressPage: new groUkAddressPage(page),
-      groNonUkAddressPage: new groNonUkAddressPage(page),
-      groSummaryPage: new groSummaryPage(page),
-      groReportSubmittedPage: new groReportSubmittedPage(page),
+      groOrderEnquiryStartPage: new groOrderEnquiryStartPage(page),
+      groOrderTypeSelectionPage: new groOrderTypeSelectionPage(page),
+      groContactReasonSelectionPage: new groContactReasonSelectionPage(page),
+      groEnquiryOrComplaintDetailsPage: new groEnquiryOrComplaintDetailsPage(page),
+      groCertificateTypeSelectionPage: new groCertificateTypeSelectionPage(page),
+      groCertificateNamePage: new groCertificateNamePage(page),
+      groCertificatePartyNamesPage: new groCertificatePartyNamesPage(page),
+      groAdditionalInformationPage: new groAdditionalInformationPage(page),
+      groOrderPlacementMethodPage: new groOrderPlacementMethodPage(page),
+      groPaidServicePage: new groPaidServicePage(page),
+      groOrderPlacementDatePage: new groOrderPlacementDatePage(page),
+      groContactFullNamePage: new groContactFullNamePage(page),
+      groEmailAddressPage: new groEmailAddressPage(page),
+      groEmailAddressConfirmationPage: new groEmailAddressConfirmationPage(page),
+      groAddressCountryPage: new groAddressCountryPage(page),
+      groUkAddressDetailsPage: new groUkAddressDetailsPage(page),
+      groInternationalAddressDetailsPage: new groInternationalAddressDetailsPage(page),
+      groCheckYourAnswersPage: new groCheckYourAnswersPage(page),
+      groEnquirySubmissionConfirmationPage: new groEnquirySubmissionConfirmationPage(page),
     });
   },
 });

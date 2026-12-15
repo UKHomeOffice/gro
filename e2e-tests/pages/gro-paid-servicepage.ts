@@ -1,6 +1,6 @@
 import { basePage } from './base-page';
 
-export class groServicePage extends basePage {
+export class groPaidServicePage extends basePage {
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 

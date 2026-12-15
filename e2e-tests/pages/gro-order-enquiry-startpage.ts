@@ -1,7 +1,7 @@
 import { basePage } from './base-page';
 import { Page, Locator } from '@playwright/test';
 
-export class groMakeAReportPage extends basePage {
+export class groOrderEnquiryStartPage extends basePage {
 
     readonly acceptCookieButton: Locator;
     readonly hideThisMessageButton: Locator;

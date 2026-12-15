@@ -12,7 +12,7 @@ export type GroSummaryData = {
   country: string;
 };
 
-export class groSummaryPage extends basePage {
+export class groCheckYourAnswersPage extends basePage {
   readonly confirmSubmissionButton: Locator;
   readonly orderTypeChangeLink: Locator;
   readonly serviceTypeChangeLink: Locator;

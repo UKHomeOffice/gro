@@ -1,7 +1,7 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { basePage } from './base-page';
 
-export class groReportSubmittedPage extends basePage {
+export class groEnquirySubmissionConfirmationPage extends basePage {
   readonly confirmationText: Locator;
 
   constructor(page: Page) {
