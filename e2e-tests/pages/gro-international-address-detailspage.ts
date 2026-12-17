@@ -17,14 +17,10 @@ export class groInternationalAddressDetailsPage extends basePage {
       : `Enter your address in ${country} – Enquire about your certificate order – GOV.UK`;
   }
 
-  async enterYourAddressIn(fullAddress: string) {
-    await this.address.fill(fullAddress);
-  }
-
   async complete(country: string, fullAddress: string) {
     await this.assertPageTitle(await this.expectedPageTitle(country));
-    
-    await this.enterYourAddressIn(fullAddress);
+
+    await this.address.fill(fullAddress);
     await this.clickContinueButton();
   }
 }

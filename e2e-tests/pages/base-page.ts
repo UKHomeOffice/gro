@@ -34,7 +34,7 @@ export class basePage {
         const results = await this.scanForAccessibilityIssues();
         // Record violations without stopping the test; it still fails in the final report.That what the expect.soft does.
         // Format violation details as JSON with two-space indentation for readability.
-        expect.soft(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+        expect.soft(results.violations, JSON.stringify(results.violations, null, 0)).toEqual([]);
     }
     
     async scanForAccessibilityIssues() {
@@ -50,6 +50,7 @@ export class basePage {
             ])
             .analyze();
     }
+
     async clickContinueButton() {
         await this.continueButton.click();
     }
