@@ -18,6 +18,7 @@
     "test": "npm run test:lint",
     "bddgen": "bddgen",
     "test:e2e": "yarn allure:clear && bddgen && playwright test",
+    "test:e2e:ci": "yarn allure:clear && bddgen && playwright test --grep GRORegressionTest",
     "test:e2e:headed": "yarn allure:clear && bddgen && playwright test --headed",
     "test:e2e:debug": "yarn allure:clear && bddgen && playwright test --debug",
     "test:e2e:report": "yarn allure:generate && yarn allure:open",

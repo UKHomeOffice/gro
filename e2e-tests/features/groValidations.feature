@@ -1,4 +1,4 @@
-@GroRegression
+@GRORegressionTest
 
 Feature: GRO - General Register Office - Page Validations
 

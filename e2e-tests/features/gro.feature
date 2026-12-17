@@ -1,5 +1,5 @@
-@GroRegression
-@GroRegressionCI
+@GRORegressionTest
+@GroRegressionCITest
 Feature: GRO - General Register Office
 
   Scenario Outline: General Register Office - E2E
