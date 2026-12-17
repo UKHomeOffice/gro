@@ -37,6 +37,11 @@ Then visit: [http://localhost:8080/](http://localhost:8080/)
 ### Acceptance Tests
 Acceptance tests are run by the QAT team in a different environment. 
 
+### Page object tests
+```bash
+yarn playwright test --config e2e-tests/page-objects.config.ts
+```
+
 ### Integration Tests
 ```bash
 $ yarn test:integration

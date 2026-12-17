@@ -1,15 +1,11 @@
-@GroRegression
-@GroRegressionCI
+@GRORegressionTest
+@GroRegressionCITest
 Feature: GRO - General Register Office
 
-  Background:
-    Given Test data has been created for "GRO" scenarios
-
   Scenario Outline: General Register Office - E2E
-    Given I selected the data for scenario "<Scenario ID>" - "<Description>"
-    And I visit the General Register Office page
+    Given I visit the General Register Office page
     Then I see header link service name "Enquire about your certificate order"
-    When I fill out my answers to the GRO questionnaire
+    When I fill out my answers to the GRO questionnaire for "<Description>"
     Then I check the information given is correct
     And I am able to submit the GRO questionnaire
     Examples:
@@ -33,20 +29,18 @@ Feature: GRO - General Register Office
       | 17          | S17 - Certificate Order (Service compliant - Marriage Cert)                             |
 
   Scenario: General Register Office - Change answers in the information summary page
-    Given I selected the data for scenario "1" - "S1 - Certificate Order (Order not received - Birth Cert)"
-    And I visit the General Register Office page
+    Given I visit the General Register Office page
     Then I see header link service name "Enquire about your certificate order"
-    When I fill out my answers to the GRO questionnaire
+    When I fill out my answers to the GRO questionnaire for "S1 - Certificate Order (Order not received - Birth Cert)"
     Then I check the information given is correct
     When I change order type to "PDF order" and service type to "Priority" type and continue
     Then I check the "PDF order" and "Priority" type changes are updated on the information summary page
     And I am able to submit the GRO questionnaire
 
   Scenario: General Register Office - click header page link returns to home page
-    Given I selected the data for scenario "3" - "S3 - PDF Order (Poor quality order - Death Cert)"
-    And I visit the General Register Office page
+    Given I visit the General Register Office page
     Then I see header link service name "Enquire about your certificate order"
-    When I fill out my answers to the GRO questionnaire
+    When I fill out my answers to the GRO questionnaire for "S3 - PDF Order (Poor quality order - Death Cert)  Incorrect Email, UK"
     Then I check the information given is correct
     When I click on the header link
     Then I am returned back to home page
