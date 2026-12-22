@@ -37,7 +37,7 @@ trivy-client-image: &trivy-client-image
   pull: if-not-exists
   image: 340268328991.dkr.ecr.eu-west-2.amazonaws.com/acp/trivy/client:latest
 
-node_image_name: &node_image_name quay.io/ukhomeofficedigital/hof-nodejs:24.24.0_2-alpine@sha256:6148abab5f4f6b4233d9256c4916b5fb4cd59fb0474fcf740338833813e139d0
+node_image_name: &node_image_name quay.io/ukhomeofficedigital/hof-nodejs:24.24.0_5-alpine@sha256:cc4d0b2118b0f8db31ebfa3927adac910f467a752a19f3c1d4c454b70fb4f89d
 
 node_image: &node_image
   pull: if-not-exists
