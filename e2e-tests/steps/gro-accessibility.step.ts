@@ -1,88 +1,89 @@
-import { expect } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
 import { test } from '../fixture/fixtures';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
-import { basePage } from '../pages/base-page';
 
 const { When, Then } = createBdd(test);
 
+type YesNo = 'Yes' | 'No';
+type EnquiryKind = 'complaint' | 'enquiry';
+type OrderMethod = 'Online' | 'Telephone' | 'Post';
 
-Then('the {string} page should have no accessibility violations', async ({ pages }, arg: string) => {
+Then('the {string} page should have no accessibility violations', async ({ pages }, page: string) => {
   await pages.basePage.assertAccessibility();
 });
 
-When('I complete the {string} page with valid answers and continue', async ({ pages }, page: string) => {
-  switch (page) {
-    case "Which type of order are you contacting us about?":
-      await pages.groOrderTypeSelectionPage.complete('Certificate order');
-      break;
+function enquiryKind(value: string): EnquiryKind {
+  if (value === 'complaint' || value === 'enquiry') return value;
+  throw new Error(`Invalid enquiry type: ${value}`);
+}
 
-    case "Provide details of your enquiry / complaint":
-      await pages.groEnquiryOrComplaintDetailsPage.complete('enquiry', c.ENQUIRY_DETAILS, 'Yes', 'No');
-      break;
+function yesNo(value: string): YesNo {
+  if (value === 'Yes' || value === 'No') return value;
+  throw new Error(`Invalid yes/no answer: ${value}`);
+}
 
-    case "Tell us the full names of party one on the certificate you requested":
-      await pages.groCertificatePartyNamesPage.complete(c.PARTY_ONE_NAME, c.PARTY_TWO_NAME);
-      break;
+function orderMethod(value: string): OrderMethod {
+  if (value === 'Online' || value === 'Telephone' || value === 'Post') return value;
+  throw new Error(`Invalid order method: ${value}`);
+}
 
-    case "Whose name, including any middle names, is on the certificate you ordered?":
-      await pages.groCertificateNamePage.complete(pages.groCertificateNamePage.getTitleLabel('Order not received'), c.FULL_NAME);
-      break;
+When('I complete the enquiry details with type {string}, text {string}, existing order {string}, previous contact {string} and continue', async ({ pages }, kind: string, details: string, existingOrder: string, previousContact: string) => {
+  await pages.groEnquiryOrComplaintDetailsPage.complete(enquiryKind(kind), details, yesNo(existingOrder), yesNo(previousContact));
+});
 
-    case "Additional information":
-      await pages.groAdditionalInformationPage.complete(null, c.ENQUIRY_DETAILS, 'Yes');
-      break;
+When('I complete party names with party one {string} and party two {string} and continue', async ({ pages }, partyOneName: string, partyTwoName: string) => {
+  await pages.groCertificatePartyNamesPage.complete(partyOneName, partyTwoName);
+});
 
-    case "How did you place your order?":
-      await pages.groOrderPlacementMethodPage.complete('Online', c.ONLINE_ORDER_NO, c.TELEPHONE_ORDER_NO);
-      break;
+When('I complete the certificate name page with label {string} and name {string} and continue', async ({ pages }, label: string, name: string) => {
+  await pages.groCertificateNamePage.complete(label, name);
+});
 
-    case "Which service did you pay for?":
-      await pages.groPaidServicePage.complete('Standard');
-      break;
+When('I complete additional information with names {string}, details {string}, previous contact {string} and continue', async ({ pages }, names: string, details: string, previousContact: string) => {
+  await pages.groAdditionalInformationPage.complete(names, details, yesNo(previousContact));
+});
 
-    case "When did you place your order?":
-      await pages.groOrderPlacementDatePage.complete('22/04/2023');
-      break;
+When('I complete the order placement method with method {string}, online order number {string}, telephone order number {string} and continue', async ({ pages }, method: string, onlineOrderNumber: string, telephoneOrderNumber: string) => {
+  await pages.groOrderPlacementMethodPage.complete(orderMethod(method), onlineOrderNumber, telephoneOrderNumber);
+});
 
-    case "What is your full name?":
-      await pages.groContactFullNamePage.complete(c.FULL_NAME);
-      break;
+When('I select the paid service {string} and continue', async ({ pages }, service: string) => {
+  await pages.groPaidServicePage.complete(service);
+});
 
-    case "What is your email address?":
-      await pages.groEmailAddressPage.complete(c.CONTACT_EMAIL_ADDRESS);
-      break;
+When('I enter the order date {string} and continue', async ({ pages }, date: string) => {
+  await pages.groOrderPlacementDatePage.complete(date);
+});
 
-    case "Is the email address you entered correct?":
-      await pages.groEmailAddressConfirmationPage.complete('Yes');
-      break;
+When('I enter the contact full name {string} and continue', async ({ pages }, name: string) => {
+  await pages.groContactFullNamePage.complete(name);
+});
 
-    case "Enter your address in Haiti":
-      await pages.groInternationalAddressDetailsPage.complete('Haiti', c.ADDRESS);
-      break;
+When('I enter the contact email address {string} and continue', async ({ pages }, email: string) => {
+  await pages.groEmailAddressPage.complete(email);
+});
 
-    case "What is your address?":
-      await pages.groUkAddressDetailsPage.complete({
-        addressLineOne: c.ADDRESS_LINE_1,
-        addressLineTwo: c.ADDRESS_LINE_2,
-        townOrCity: c.TOWN_OR_CITY,
-        county: c.COUNTY,
-        postcode: c.POSTCODE,
-      });
-      break;
+When('I confirm the contact email is correct with answer {string} and continue', async ({ pages }, answer: string) => {
+  await pages.groEmailAddressConfirmationPage.complete(yesNo(answer));
+});
 
-    case "Is the information you have given us correct?":
-      await pages.groCheckYourAnswersPage.submitQuestionnaire();
-      break;
+When('I enter the address in {string} as {string} and continue', async ({ pages }, country: string, address: string) => {
+  await pages.groInternationalAddressDetailsPage.complete(country, address);
+});
 
-    default:
-      throw new Error(`Invalid scenario: ${page}`);
-  }
+When('I complete the UK address with building and street {string}, address line 2 {string}, town or city {string}, county {string}, postcode {string} and continue', async ({ pages }, addressLineOne: string, addressLineTwo: string, townOrCity: string, county: string, postcode: string) => {
+  await pages.groUkAddressDetailsPage.complete({ addressLineOne, addressLineTwo, townOrCity, county, postcode });
+});
+
+When('I submit the completed GRO questionnaire', async ({ pages }) => {
+  await pages.groCheckYourAnswersPage.submitQuestionnaire();
 });
 
 
 When('I complete the {string} page with valid answers by selecting {string} and continue', async ({ pages }, page: string, value: string) => {
   switch (page) {
+    case "Which type of order are you contacting us about?":
+      await pages.groOrderTypeSelectionPage.complete(value);
+      break;
     case "What type of certificate did you order?":
       await pages.groCertificateTypeSelectionPage.complete(value);
       break;
