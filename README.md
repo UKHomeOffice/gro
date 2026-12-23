@@ -38,8 +38,13 @@ Then visit: [http://localhost:8080/](http://localhost:8080/)
 Acceptance tests are run by the QAT team in a different environment. 
 
 ### Page object tests
+Runs the Playwright tests using the page-object test configuration.
 ```bash
 yarn playwright test --config e2e-tests/page-objects.config.ts
+```
+Or use the below to run all the tests
+```bash
+yarn test:e2e
 ```
 
 ### Integration Tests
