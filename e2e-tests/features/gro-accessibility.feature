@@ -34,7 +34,7 @@ Feature: GRO - Accessibility
     When I enter the contact full name "HOF TEST" and continue
     # What is your email address?
     Then the "What is your email address?" page should have no accessibility violations
-    When I enter the contact email address "gro-accessibility@example.test" and continue
+    When I enter the contact email address "SAS-HOF-EMAIL" and continue
     # Is the email address you entered correct?
     Then the "Is the email address you entered correct?" page should have no accessibility violations
     When I confirm the contact email is correct with answer "Yes" and continue
@@ -50,8 +50,10 @@ Feature: GRO - Accessibility
     # Thank you for contacting the General Register Office
     Then the "Thank you for contacting the General Register Office" page should have no accessibility violations
 #
-#--------------------------------------------------------------------------------------------------------------------------------------------------#
+#--------------------------------------------------------------------------------------------------------------------------------------------------
+#--------------------------------------------------------------------------------------------------------------------------------------------------
 #
+  Scenario: Accessibility - Other issues and feedback for a marriage certificate with a UK address
     Given I visit the General Register Office page
     # Which type of order are you contacting us about?
     Then the "Which type of order are you contacting us about?" page should have no accessibility violations
@@ -82,7 +84,7 @@ Feature: GRO - Accessibility
     When I enter the contact full name "HOF TEST" and continue
     # What is your email address?
     Then the "What is your email address?" page should have no accessibility violations
-    When I enter the contact email address "gro-accessibility@example.test" and continue
+    When I enter the contact email address "SAS-HOF-EMAIL" and continue
     # Is the email address you entered correct?
     Then the "Is the email address you entered correct?" page should have no accessibility violations
     When I confirm the contact email is correct with answer "Yes" and continue

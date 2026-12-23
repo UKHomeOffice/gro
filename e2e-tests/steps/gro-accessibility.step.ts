@@ -59,6 +59,10 @@ When('I enter the contact full name {string} and continue', async ({ pages }, na
 });
 
 When('I enter the contact email address {string} and continue', async ({ pages }, email: string) => {
+  email = process.env.SAS_HOF_EMAIL ?? '';
+  if (!email) {
+    throw new Error('Missing required environment variable: SAS_HOF_EMAIL');
+  } 
   await pages.groEmailAddressPage.complete(email);
 });
 
