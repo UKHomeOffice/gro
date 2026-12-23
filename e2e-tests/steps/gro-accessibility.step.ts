@@ -11,7 +11,7 @@ Then('the {string} page should have no accessibility violations', async ({ pages
   await pages.basePage.assertAccessibility();
 });
 
-When('I continue from the {string} page', async ({ pages }, page: string) => {
+When('I complete the {string} page with valid answers and continue', async ({ pages }, page: string) => {
   switch (page) {
     case "Which type of order are you contacting us about?":
       await pages.groOrderTypeSelectionPage.complete('Certificate order');
@@ -81,7 +81,7 @@ When('I continue from the {string} page', async ({ pages }, page: string) => {
 });
 
 
-When('I continue from the {string} page by selecting {string}', async ({ pages }, page: string, value: string) => {
+When('I complete the {string} page with valid answers by selecting {string} and continue', async ({ pages }, page: string, value: string) => {
   switch (page) {
     case "What type of certificate did you order?":
       await pages.groCertificateTypeSelectionPage.complete(value);
