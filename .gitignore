@@ -27,6 +27,6 @@ playwright-report
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
-.features-gen
+.features-gen/
 allure-results
 allure-report

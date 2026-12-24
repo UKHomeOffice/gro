@@ -1,23 +1,42 @@
 import { expect, Locator } from '@playwright/test';
 import { basePage } from './base-page';
-import { GroScenarioData } from '../utility-helper/gro-scenario-data';
-import { ConstantsLib } from '../utility-helper/constants-lib';
+import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
-const c = new ConstantsLib();
+export type GroSummaryData = {
+  orderType: string;
+  reason: string;
+  certificateType?: string;
+  howPlaced?: string;
+  serviceType?: string;
+  orderDate?: string;
+  country: string;
+};
 
-export class groSummaryPage extends basePage {
+export class groCheckYourAnswersPage extends basePage {
   readonly confirmSubmissionButton: Locator;
+  readonly orderTypeChangeLink: Locator;
+  readonly serviceTypeChangeLink: Locator;
 
   constructor(page: ConstructorParameters<typeof basePage>[0]) {
     super(page);
     this.confirmSubmissionButton = page.locator("input[value='Confirm submission']");
+    this.orderTypeChangeLink = page.locator('#order-type-change-');
+    this.serviceTypeChangeLink = page.locator('#which-radio-change-');
+  }
+
+  async expectedPageTitle(): Promise<string> {
+    const title = await this.page.title();
+
+    return title.startsWith('Error')
+      ? "Error: Is the information you have given us correct? – Enquire about your certificate order – GOV.UK"
+      : "Is the information you have given us correct? – Enquire about your certificate order – GOV.UK";
   }
 
   private summaryValue(label: string): Locator {
     return this.page.locator(`//dt[normalize-space()='${label}']/following-sibling::dd[1]`);
   }
 
-  async assertSummaryPage(data: GroScenarioData) {
+  async assertSummaryPage(data: GroSummaryData) {
     await expect(this.page.getByRole('heading', { name: 'Your enquiry details' })).toBeVisible();
     await expect(this.page.getByRole('heading', { name: 'Your personal and contact details' })).toBeVisible();
 
@@ -26,6 +45,9 @@ export class groSummaryPage extends basePage {
 
     const hasCertificateRow = (await this.page.locator("//dt[normalize-space()='Type of certificate']").count()) > 0;
     if (hasCertificateRow) {
+      if (data.certificateType === undefined) {
+        throw new Error('Certificate type was not entered during the journey');
+      }
       await expect(this.summaryValue('Type of certificate')).toHaveText(data.certificateType);
     }
 
@@ -37,6 +59,9 @@ export class groSummaryPage extends basePage {
       (await this.page.getByRole('heading', { name: 'Your order details' }).count()) > 0;
 
     if (hasOrderDetailsSection) {
+      if (data.howPlaced === undefined || data.serviceType === undefined || data.orderDate === undefined) {
+        throw new Error('Order details were not entered during the journey');
+      }
       await expect(this.summaryValue('How was the order placed?')).toHaveText(data.howPlaced);
       if (data.howPlaced === 'Online') {
         await expect(this.summaryValue('Reference Number')).toHaveText(c.ONLINE_ORDER_NO);
@@ -70,13 +95,13 @@ export class groSummaryPage extends basePage {
   }
 
   async changeOrderType(orderType: string) {
-    await this.page.locator('#order-type-change-').click();
+    await this.orderTypeChangeLink.click();
     await this.selectRadio(orderType);
     await this.clickContinueButton();
   }
 
   async changeServiceType(serviceType: string) {
-    await this.page.locator('#which-radio-change-').click();
+    await this.serviceTypeChangeLink.click();
     await this.selectRadio(serviceType);
     await this.clickContinueButton();
   }
